@@ -2,599 +2,718 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>VIBE Token | Official Site</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VIBE Token | Polygon (PoS)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Official VIBE token information and contract details on the Polygon network."
+    content="VIBE is an experimental digital asset on Polygon focused on audio, energy, and frequency-driven experiences."
   />
+
+  <!-- Basic social preview -->
+  <meta property="og:title" content="VIBE Token | Polygon" />
+  <meta
+    property="og:description"
+    content="Experimental audio, energy, and frequency-driven asset on Polygon (PoS)."
+  />
+  <meta
+    property="og:image"
+    content="https://ipfs.io/ipfs/bafkreih6cas2gwim5bc6d5fdlq7y7r3qxgkqrb4t2hopi5koaut5thlicq"
+  />
+  <meta property="og:type" content="website" />
+
   <style>
     :root {
-      --bg: #05060a;
-      --card: #101320;
-      --accent: #5cf2ff;
-      --accent-soft: rgba(92, 242, 255, 0.08);
-      --text: #f7f7ff;
-      --muted: #a3adc2;
-      --border: #252b3b;
-      --danger: #ff5c7a;
-      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
-      --radius-lg: 18px;
+      --bg-dark: #050713;
+      --bg-panel: #101424;
+      --bg-panel-soft: #141a2b;
+      --accent: #7b5cff;
+      --accent-soft: #2a2540;
+      --accent-bright: #5cf4ff;
+      --text-main: #f5f7ff;
+      --text-muted: #a1a7c4;
+      --danger: #ff6f6f;
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --pill-bg: rgba(255, 255, 255, 0.04);
+      --shadow-soft: 0 20px 45px rgba(0, 0, 0, 0.6);
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
     }
 
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-        Arial, sans-serif;
-      background: radial-gradient(circle at top, #151a2b 0, #05060a 55%);
-      color: var(--text);
+      background: radial-gradient(circle at top left, #181c35 0, #050713 45%, #020308 100%);
+      color: var(--text-main);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
     }
 
     a {
-      color: var(--accent);
+      color: var(--accent-bright);
       text-decoration: none;
     }
-
     a:hover {
       text-decoration: underline;
     }
 
-    header {
-      width: 100%;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(18px);
-      background: linear-gradient(
-        to right,
-        rgba(5, 6, 10, 0.95),
-        rgba(5, 6, 10, 0.7)
-      );
-      position: sticky;
-      top: 0;
-      z-index: 10;
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
     }
 
-    .nav-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 12px 20px;
+    /* Top nav */
+    .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 24px;
       gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand-mark {
-      width: 34px;
-      height: 34px;
+    .logo-pill {
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ffffff 0, #5cf2ff 30%, #4c4fff 70%);
+      background: radial-gradient(circle at 30% 20%, #5cf4ff, #7b5cff 45%, #141526 75%);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 18px rgba(92, 242, 255, 0.5);
+      box-shadow: 0 0 18px rgba(124, 91, 255, 0.8);
+      overflow: hidden;
     }
 
-    .brand-mark span {
-      font-weight: 800;
-      font-size: 18px;
-      color: #05060a;
+    .logo-pill img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .brand-text {
       display: flex;
       flex-direction: column;
-      line-height: 1.1;
+      gap: 2px;
     }
 
-    .brand-text strong {
-      font-size: 18px;
-      letter-spacing: 0.12em;
+    .brand-title {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 16px;
     }
 
-    .brand-text small {
+    .brand-sub {
       font-size: 11px;
-      color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      letter-spacing: 0.16em;
     }
 
     .nav-links {
       display: flex;
-      gap: 18px;
-      font-size: 14px;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
     }
 
     .nav-links a {
-      color: var(--muted);
       text-decoration: none;
-      padding: 4px 0;
-      position: relative;
-    }
-
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      width: 0;
-      height: 2px;
+      color: var(--text-muted);
+      padding: 4px 8px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #5cf2ff, #9d7bff);
-      transition: width 0.18s ease-out;
     }
 
     .nav-links a:hover {
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
     }
 
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    main {
-      flex: 1;
-      width: 100%;
-    }
-
-    .wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 32px 20px 40px;
+    /* Main layout */
+    .layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-      gap: 26px;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.5fr);
+      gap: 20px;
     }
 
-    @media (max-width: 840px) {
-      .wrap {
-        grid-template-columns: 1fr;
-      }
-      header {
-        position: static;
-      }
-      .nav-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    .hero-card {
-      background: linear-gradient(140deg, #101320, #070814);
-      border-radius: 26px;
-      padding: 26px 24px;
+    .panel {
+      background: linear-gradient(135deg, var(--bg-panel), var(--bg-panel-soft));
+      border-radius: 18px;
+      padding: 20px 20px 22px;
+      border: 1px solid var(--border-soft);
       box-shadow: var(--shadow-soft);
-      border: 1px solid var(--border);
       position: relative;
       overflow: hidden;
     }
 
-    .hero-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      background: rgba(92, 242, 255, 0.06);
-      border: 1px solid rgba(92, 242, 255, 0.34);
-      color: var(--accent);
-      margin-bottom: 12px;
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at top right,
+        rgba(124, 91, 255, 0.2),
+        transparent 55%
+      );
+      opacity: 0.8;
+      pointer-events: none;
     }
 
-    .hero-chip span {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px rgba(92, 242, 255, 0.8);
-    }
-
-    h1 {
-      font-size: clamp(32px, 4vw, 40px);
-      margin: 6px 0 8px;
-    }
-
-    .hero-sub {
-      font-size: 15px;
-      color: var(--muted);
-      max-width: 520px;
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 14px 0 18px;
+    .panel > * {
+      position: relative;
+      z-index: 1;
     }
 
     .pill {
-      font-size: 11px;
-      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 4px 10px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--muted);
-      background: rgba(9, 10, 18, 0.9);
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--accent-bright);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 12px;
     }
 
-    .hero-actions {
+    .pill span.badge {
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(92, 244, 255, 0.12);
+      color: var(--accent-bright);
+      font-size: 10px;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+      max-width: 520px;
+      margin-bottom: 18px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 14, 30, 0.85);
+      color: var(--text-muted);
+    }
+
+    .stat-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 8px;
+      margin-bottom: 20px;
+    }
+
+    .stat-pill {
+      flex: 1 1 120px;
+      background: rgba(4, 8, 22, 0.95);
+      border-radius: 14px;
+      padding: 10px 10px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .btn {
       border-radius: 999px;
-      padding: 9px 18px;
-      font-size: 14px;
-      border: 1px solid transparent;
+      padding: 9px 16px;
+      font-size: 13px;
+      border: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       text-decoration: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease;
+      white-space: nowrap;
     }
 
     .btn-primary {
-      background: linear-gradient(130deg, #5cf2ff, #9d7bff);
-      color: #05060a;
-      font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+      color: #050713;
+      box-shadow: 0 10px 25px rgba(124, 91, 255, 0.55);
+    }
+
+    .btn-secondary {
+      background: rgba(5, 10, 21, 0.95);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .btn-outline {
-      background: rgba(5, 6, 10, 0.8);
-      border-color: rgba(255, 255, 255, 0.14);
-      color: var(--muted);
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
     }
 
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(2, 0, 40, 0.7);
+      text-decoration: none;
     }
 
-    .glow-orb {
-      position: absolute;
-      inset: auto -50px -120px auto;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 20%, #ffffff 0, #5cf2ff 20%, #4c4fff 50%, transparent 70%);
-      opacity: 0.15;
-      pointer-events: none;
-      filter: blur(1px);
+    /* Right column panels */
+    .panel-title {
+      font-size: 15px;
+      margin-bottom: 12px;
+      font-weight: 600;
     }
 
-    .side-column {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: var(--radius-lg);
-      padding: 18px 18px 16px;
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-    }
-
-    .card h2 {
-      font-size: 18px;
-      margin: 0 0 10px;
-    }
-
-    .card small {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .token-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
+    .kv-row {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      row-gap: 6px;
+      column-gap: 12px;
       font-size: 13px;
     }
 
-    .token-table th,
-    .token-table td {
-      text-align: left;
-      padding: 6px 0;
+    .kv-label {
+      color: var(--text-muted);
     }
 
-    .token-table th {
-      color: var(--muted);
-      font-weight: 500;
-      width: 120px;
-      font-size: 12px;
-    }
-
-    .code-inline {
-      font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas,
-        "Liberation Mono", "Courier New", monospace;
-      font-size: 12px;
-      background: rgba(0, 0, 0, 0.5);
-      padding: 2px 6px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .kv-value {
       word-break: break-all;
     }
 
-    .copy-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .copy-btn {
-      font-size: 12px;
-      border-radius: 999px;
-      padding: 4px 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(9, 10, 18, 0.9);
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .copy-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .step-list {
-      margin: 6px 0 0;
-      padding-left: 18px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .step-list li {
-      margin-bottom: 4px;
-    }
-
-    footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 12px 20px 18px;
+    .code-inline {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: rgba(2, 4, 14, 0.9);
+      font-family: "SF Mono", ui-monospace, Menlo, Monaco, "Courier New",
+        monospace;
       font-size: 11px;
-      color: var(--muted);
-      text-align: center;
-      background: #05060a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .tagline {
-      font-size: 12px;
-      color: var(--muted);
+    .code-block {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(2, 4, 14, 0.9);
+      font-family: "SF Mono", ui-monospace, Menlo, Monaco, "Courier New",
+        monospace;
+      font-size: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .section {
+      margin-top: 20px;
+    }
+
+    .section h3 {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .section p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .section ul {
+      list-style: none;
+      margin-left: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .section ul li {
+      margin-bottom: 6px;
+    }
+
+    .pill-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-top: 4px;
+      margin-bottom: 10px;
     }
 
-    .pill-network {
-      background: rgba(92, 242, 255, 0.06);
-      border-color: rgba(92, 242, 255, 0.3);
-      color: var(--accent);
+    .pill-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+    }
+
+    .highlight {
+      color: var(--accent-bright);
+      font-weight: 500;
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 10px;
+    }
+
+    .disclaimer span {
+      color: var(--danger);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 10px;
+      margin-right: 6px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 26px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--accent-bright);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-title {
+        font-size: 26px;
+      }
+      .page {
+        padding-inline: 14px;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-inner">
+  <div class="page">
+    <!-- NAV -->
+    <header class="nav">
       <div class="brand">
-        <div class="brand-mark">
-          <span>V</span>
+        <div class="logo-pill">
+          <!-- If IPFS logo ever fails, users still see the glow -->
+          <img
+            src="https://ipfs.io/ipfs/bafkreih6cas2gwim5bc6d5fdlq7y7r3qxgkqrb4t2hopi5koaut5thlicq"
+            alt="VIBE logo"
+            onerror="this.style.display='none';"
+          />
         </div>
         <div class="brand-text">
-          <strong>VIBE</strong>
-          <small>Polygon token</small>
+          <div class="brand-title">VIBE TOKEN</div>
+          <div class="brand-sub">POLYGON · EXPERIMENTAL</div>
         </div>
       </div>
+
       <nav class="nav-links">
         <a href="#about">About</a>
-        <a href="#token">Token details</a>
-        <a href="#add">Add to wallet</a>
+        <a href="#details">Token details</a>
+        <a href="#wallet">Add to wallet</a>
+        <a href="#links">Integrations</a>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <div class="wrap">
-      <!-- Left / hero -->
-      <section class="hero-card" id="about">
-        <div class="hero-chip">
-          <span></span>
-          OFFICIAL TOKEN PAGE
+    <!-- MAIN LAYOUT -->
+    <main class="layout">
+      <!-- LEFT: ABOUT / HERO -->
+      <section class="panel" id="about">
+        <div class="pill">
+          Official token page
+          <span class="badge">Polygon · ChainID 137</span>
         </div>
-        <h1>VIBE Token</h1>
+
+        <h1 class="hero-title">VIBE Token</h1>
         <p class="hero-sub">
-          VIBE is an experimental digital asset on the Polygon network, created
-          for audio, energy, and frequency–driven experiences. This page shows
-          the official contract details and basic integration info.
+          VIBE is an experimental digital asset on the Polygon (PoS) network,
+          created around audio, energy, and frequency-driven experiences. This
+          page shares the official contract details and basic integration
+          information.
         </p>
 
-        <div class="hero-badges">
-          <span class="pill pill-network">Network: Polygon (PoS, chainId 137)</span>
-          <span class="pill">Standard: ERC-20</span>
-          <span class="pill">Decimals: 18</span>
-          <span class="pill">Total supply: 10,000,000,000</span>
+        <div class="chip-row">
+          <span class="chip">Standard: ERC-20</span>
+          <span class="chip">Chain: Polygon (PoS)</span>
+          <span class="chip">Decimals: 18</span>
+          <span class="chip">Symbol: VIBE</span>
         </div>
 
-        <div class="hero-actions">
-          <a
-            class="btn btn-primary"
-            href="https://polygonscan.com/token/0xAd40202d66ff1967D2335EF54853De5506AFB994"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View on PolygonScan
-          </a>
-          <a
-            class="btn btn-outline"
-            href="#add"
-          >
-            How to add VIBE to MetaMask
-          </a>
-        </div>
-
-        <p class="tagline">
-          This site is informational only and does not constitute financial,
-          legal, or investment advice.
-        </p>
-
-        <div class="glow-orb"></div>
-      </section>
-
-      <!-- Right column -->
-      <aside class="side-column">
-        <section class="card" id="token">
-          <h2>Token details</h2>
-          <small>Always confirm you are interacting with the correct contract.</small>
-
-          <table class="token-table">
-            <tr>
-              <th>Name</th>
-              <td>VIBE</td>
-            </tr>
-            <tr>
-              <th>Symbol</th>
-              <td>VIBE</td>
-            </tr>
-            <tr>
-              <th>Network</th>
-              <td>Polygon (PoS) – chainId <span class="code-inline">137</span></td>
-            </tr>
-            <tr>
-              <th>Contract</th>
-              <td>
-                <span id="contractAddress" class="code-inline">
-                  0xAd40202d66ff1967D2335EF54853De5506AFB994
-                </span>
-              </td>
-            </tr>
-            <tr>
-              <th>Decimals</th>
-              <td><span class="code-inline">18</span></td>
-            </tr>
-            <tr>
-              <th>Explorer</th>
-              <td>
-                <a
-                  href="https://polygonscan.com/token/0xAd40202d66ff1967D2335EF54853De5506AFB994"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  PolygonScan token page
-                </a>
-              </td>
-            </tr>
-          </table>
-
-          <div class="copy-row">
-            <span style="font-size:12px;color:var(--muted);">Copy contract address</span>
-            <button class="copy-btn" type="button" onclick="copyContract()">
-              Copy
-            </button>
+        <div class="stat-row">
+          <div class="stat-pill">
+            <div class="stat-label">Network</div>
+            <div class="stat-value">Polygon (PoS)</div>
           </div>
-        </section>
-
-        <section class="card" id="add">
-          <h2>Add VIBE to MetaMask</h2>
-          <small>Manual import using the official contract.</small>
-
-          <ol class="step-list">
-            <li>Open MetaMask and switch to the <strong>Polygon</strong> network.</li>
-            <li>
-              Go to the <strong>Tokens</strong> tab and choose
-              <strong>Import tokens</strong> → <strong>Custom token</strong>.
-            </li>
-            <li>
-              For <strong>Token contract address</strong>, paste:<br />
+          <div class="stat-pill">
+            <div class="stat-label">Total supply</div>
+            <div class="stat-value">10,000,000,000 VIBE</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Contract</div>
+            <div class="stat-value">
               <span class="code-inline">
                 0xAd40202d66ff1967D2335EF54853De5506AFB994
               </span>
-            </li>
-            <li>
-              MetaMask should auto-fill <strong>Token symbol</strong> as
-              <span class="code-inline">VIBE</span> and
-              <strong>Decimals</strong> as <span class="code-inline">18</span>.
-            </li>
-            <li>Confirm the details, then click <strong>Add custom token</strong>.</li>
-          </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <a
+            href="https://polygonscan.com/token/0xAd40202d66ff1967D2335EF54853De5506AFB994"
+            target="_blank"
+            class="btn btn-primary"
+          >
+            View on PolygonScan
+          </a>
+          <a href="#wallet" class="btn btn-secondary">
+            How to add VIBE to MetaMask
+          </a>
+          <a href="#links" class="btn btn-outline">
+            Integration links
+          </a>
+        </div>
+
+        <div class="section">
+          <h3>What VIBE is (and isn’t)</h3>
+          <p>
+            VIBE is currently an
+            <span class="highlight">experimental concept token</span> focused on
+            future use cases such as:
+          </p>
+          <ul>
+            <li>• Audio / QKI-style activations and sessions</li>
+            <li>• Energy, focus, and frequency-driven experiences</li>
+            <li>• Access to gated content or experimental tools</li>
+          </ul>
+          <p>
+            There is no guarantee of value, listing, or adoption. This page is
+            purely informational and may evolve as the project does.
+          </p>
+        </div>
+      </section>
+
+      <!-- RIGHT: DETAILS / WALLET / LINKS -->
+      <aside>
+        <!-- Token details -->
+        <section class="panel" id="details">
+          <h2 class="panel-title">Token details</h2>
+          <div class="kv-row">
+            <div class="kv-label">Name</div>
+            <div class="kv-value">VIBE</div>
+
+            <div class="kv-label">Symbol</div>
+            <div class="kv-value">VIBE</div>
+
+            <div class="kv-label">Network</div>
+            <div class="kv-value">Polygon (PoS) – chainId 137</div>
+
+            <div class="kv-label">Standard</div>
+            <div class="kv-value">ERC-20</div>
+
+            <div class="kv-label">Contract</div>
+            <div class="kv-value">
+              <span class="code-inline">
+                0xAd40202d66ff1967D2335EF54853De5506AFB994
+              </span>
+            </div>
+
+            <div class="kv-label">Decimals</div>
+            <div class="kv-value">18</div>
+
+            <div class="kv-label">Explorer</div>
+            <div class="kv-value">
+              <a
+                href="https://polygonscan.com/token/0xAd40202d66ff1967D2335EF54853De5506AFB994"
+                target="_blank"
+              >
+                PolygonScan token page
+              </a>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Tokenomics (current state)</h3>
+            <div class="pill-tag-row">
+              <span class="pill-tag">Total supply: 10,000,000,000 VIBE</span>
+              <span class="pill-tag">Chain: Polygon (PoS)</span>
+              <span class="pill-tag">Decimals: 18</span>
+            </div>
+            <p>
+              At this stage, VIBE is in a <span class="highlight">builder /
+              experimentation</span> phase. Distribution, allocations, and any
+              future utility may be updated later and reflected on this page or
+              in future documentation.
+            </p>
+          </div>
         </section>
 
-        <section class="card">
-          <h2>Project links</h2>
-          <ul class="step-list">
-            <li>
-              Website: <span class="code-inline">https://vibetoken.site</span>
-            </li>
-            <li>
-              Token list JSON (GitHub):
-              <br />
-              <span class="code-inline">
-                <!-- Replace # with your actual raw tokenlist URL if you like -->
-                https://raw.githubusercontent.com/…
-              </span>
-            </li>
-            <li>
-              Contact: <span class="code-inline">info@vibetoken.site</span>
-              (once email is configured)
-            </li>
-          </ul>
+        <!-- Wallet instructions -->
+        <section class="panel" id="wallet">
+          <h2 class="panel-title">Add VIBE to MetaMask</h2>
+          <p class="section">
+            Always confirm you are using the
+            <span class="highlight">exact contract address</span> shown here
+            before interacting with the token.
+          </p>
+
+          <div class="section">
+            <h3>Manual import (recommended)</h3>
+            <ol style="font-size: 13px; color: var(--text-muted); padding-left: 18px; margin-top: 6px;">
+              <li>Open MetaMask and switch network to <strong>Polygon</strong>.</li>
+              <li>Go to the <strong>Tokens</strong> tab and choose <strong>Import tokens</strong> → <strong>Custom token</strong>.</li>
+              <li>
+                For <strong>Token contract address</strong>, paste:
+                <br />
+                <span class="code-inline">
+                  0xAd40202d66ff1967D2335EF54853De5506AFB994
+                </span>
+              </li>
+              <li>
+                MetaMask should auto-fill
+                <strong>Token symbol</strong> as <strong>VIBE</strong> and
+                <strong>Decimals</strong> as <strong>18</strong>.
+              </li>
+              <li>Confirm the details, then click <strong>Add custom token</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="section">
+            <h3>For apps & wallets</h3>
+            <p>
+              Apps that support token lists on Polygon can use the official
+              VIBE token list JSON:
+            </p>
+            <div class="code-block">
+https://raw.githubusercontent.com/vibenetwork-official/vibe-token-list/refs/heads/main/tokenlist.json
+            </div>
+          </div>
+        </section>
+
+        <!-- Integration links -->
+        <section class="panel" id="links">
+          <h2 class="panel-title">Project & integration links</h2>
+
+          <div class="section">
+            <h3>Core links</h3>
+            <ul>
+              <li>
+                Official token list (GitHub RAW):
+                <br />
+                <span class="code-inline">
+                  https://raw.githubusercontent.com/vibenetwork-official/vibe-token-list/refs/heads/main/tokenlist.json
+                </span>
+              </li>
+              <li style="margin-top: 6px;">
+                PolygonScan:
+                <br />
+                <a
+                  href="https://polygonscan.com/token/0xAd40202d66ff1967D2335EF54853De5506AFB994"
+                  target="_blank"
+                  class="code-inline"
+                >
+                  https://polygonscan.com/token/0xAd40202d66ff1967D2335EF54853De5506AFB994
+                </a>
+              </li>
+              <li style="margin-top: 6px;">
+                Basic info site:
+                <br />
+                <span class="code-inline">https://vibetoken.site</span>
+                (once DNS is fully configured)
+              </li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <h3>Roadmap (high level)</h3>
+            <ul>
+              <li>• Finalize branding, logo, and core messaging</li>
+              <li>• Expand simple info site into a richer project hub</li>
+              <li>• Experiment with audio / QKI-style utilities for VIBE</li>
+              <li>• Explore CEX/DEX listings where appropriate</li>
+            </ul>
+          </div>
+
+          <div class="disclaimer">
+            <span>Notice</span>
+            This page is informational only and does not constitute financial,
+            legal, or investment advice. Tokens are experimental, may be
+            illiquid, and may go to zero. Do your own research and never risk
+            more than you can afford to lose.
+          </div>
         </section>
       </aside>
-    </div>
-  </main>
+    </main>
 
-  <footer>
-    VIBE token on Polygon. Double-check the contract address before interacting
-    with any token or dApp.
-  </footer>
-
-  <script>
-    function copyContract() {
-      var text = "0xAd40202d66ff1967D2335EF54853De5506AFB994";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(
-          function () {
-            alert("Contract address copied.");
-          },
-          function () {
-            fallbackCopy(text);
-          }
-        );
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      var area = document.createElement("textarea");
-      area.value = text;
-      document.body.appendChild(area);
-      area.select();
-      try {
-        document.execCommand("copy");
-        alert("Contract address copied.");
-      } catch (e) {
-        alert("Copy failed, please copy manually.");
-      }
-      document.body.removeChild(area);
-    }
-  </script>
+    <footer>
+      VIBE Token · Polygon (PoS) · Contract
+      <span class="code-inline">
+        0xAd40202d66ff1967D2335EF54853De5506AFB994
+      </span>
+      <br />
+      Site maintained by the VIBE team. This page may update as the project
+      evolves.
+    </footer>
+  </div>
 </body>
 </html>
